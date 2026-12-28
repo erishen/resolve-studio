@@ -39,7 +39,7 @@ services:
       - SF_LOGIN_BUTTON_LABEL=${SF_LOGIN_BUTTON_LABEL:-}
       - SF_LOGIN_ENABLED=${SF_LOGIN_ENABLED:-}
       # ---- PSE 框架目录（hot-news / resume-tailor 等）----
-      # 值必须与 volumes 里 /workspace 的挂载点对应（宿主仓库根 private-workspace/）
+      # 值必须与 volumes 里 /workspace 的挂载点对应（宿主仓库根 workspace-root/）
       - LLAMAINDEX_PSE_DIR=/workspace/frameworks/llamaindex-pse
       # write-file 沙箱额外放开的写目录：hot-news 生成/修订文章落盘处（共享语料）
       - HOT_NEWS_TASKS_DIR=/workspace/frameworks/llamaindex-pse/tasks/hot-news
@@ -133,7 +133,7 @@ services:
     volumes:
       - ./workspace-analysis:/app/workspace-analysis
       - ./resolve-skills:/app/resolve-skills:ro
-      # 宿主仓库根（private-workspace/）整棵挂载进容器：PSE 框架、invest-kit、work、
+      # 宿主仓库根（workspace-root/）整棵挂载进容器：PSE 框架、invest-kit、work、
       # tools、personal 等所有 *_DIR 工具依赖都在这棵树下。可写：hot-news-fetch 等
       # 会把快照写回 tasks/hot-news/news/（与本地共享语料）
       - ../../../:/workspace
